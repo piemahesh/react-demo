@@ -6,9 +6,21 @@ import Contact from "./pages/Contact";
 import About from "./pages/About";
 import Placement from "./pages/Placement";
 import Career from "./pages/Career";
+import { useEffect } from "react";
+
+export function getTenant() {
+  const host = window.location.hostname; // tenant1.localhost
+
+  const sub = host.split(".")[0]; // tenant1
+
+  return sub || "default";
+}
 
 // normal export (object)
 export default function App() {
+  useEffect(() => {
+    console.log(getTenant());
+  }, []);
   return (
     <BrowserRouter>
       <Routes>
